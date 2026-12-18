@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Working backups (Git keeps the history)
+*_step*.py
+
+# Editor leftovers
+*~
+*.swp
+
+# Your own designs and PDFs, but keep the examples
+designs/*
+!designs/examples/
+output/
+
+# Throwaway previews
+README_preview.html
+
+# Private support material, not for publication
+Support docs/

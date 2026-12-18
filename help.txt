@@ -1,0 +1,85 @@
+# Overview
+This program draws replacement scale inserts for analogue meters. After you have entered the dimensions and parameters for the existing scale plate, and details of the new design, the software draws a curved scale with tick marks and numbers, together with cut lines to match the scale plate size. The drawing is made at true size, and saved to a .pdf or .png file which can then be printed. A preview window shows exactly what the file will contain and is updated during editing.
+
+# Conventions
+Grey text in a box means the value is still at its default. It turns black once you change it.
+
+"auto" beside a box means the program calculates that value from the scale radius and the sweep angle. Click in the box to type your own value. If you re-enter the calculated value (or click the checkbox) it returns to auto.
+
+Internal values are not updated until you leave a box (by pressing Tab, Enter, or clicking elsewhere).  You can therefore type a long number without errors appearing part-way through. A box that turns pink holds a value the program cannot use, and the Warnings box will say why. The preview keeps the last good drawing until the entry is corrected.
+
+The Main tab holds the settings you will always need. The Advanced options tab holds controls for refining the design.
+
+On the drawing, dashed lines are to be cut. The small cross marks the pivot.
+
+Rest the pointer on a label for a moment to see a tooltip. 
+
+# Shortcut keys
+- F1 at any time to open this help.
+- Ctrl+Z undoes the last change to the design and  for up to 50 changes. The zoom and the position of the preview are not part of the design, so they are not undone.
+- Ctrl+Y (or Ctrl+Shift+Z) redoes an undone change.
+- CTRL-S saves the design
+- Ctrl-O loads a design
+
+
+# Walkthrough of making a new scale insert 
+(An illustrated example using an actual meter can be found in the docs folder.)
+
+CAUTION: 
+- Meter movements and pointers are extremely delicate and easily damaged.  Make sure that you don't touch the pointer, especially when removing the scale plate.
+
+- Work in a clean, dust-free environment. Static on a meter glass can act like a dust magnet.
+
+TEARDOWN & MEASUREMENTS:
+1. Remove the transparent cover of the meter.  It is normally clipped on and can be prised off.  
+
+2. Measure the radius from the pivot to the outermost line on the scale
+
+3. Measure the sweep angle of the pointer with a protractor (i.e. the angle between the left and right ends of the scale relative to the pivot).  If this is difficult for any reason, an alternative is to measure the straight-line distance between the two end points of the scale (the chord)
+
+4. Measure the position of the edges of the scale plate relative to the pivot. If the plate is mounted entirely above the pivot the distance from the pivot to the lower plate edge should be entered as a negative number. If you are able to remove the scale plate (step 6), these distances are not critical: add a couple of mm to the measured lengths and the printed card can then be trimmed to the exact size with a craft knife when it is mounted on the plate.
+
+5. Measure the radius of the plate clearance cutout around the pivot.
+
+6. Remove the scale plate. It will normally be held either by screws or lugs. Release these and gently ease the plate out, taking care to avoid touching the pointer.
+
+# Using the program
+1. Enter the physical details of the meter scale plate:
+
+1.1 In the 'Angle' section enter the Scale radius and the Sweep angle. 
+
+1.2 If you have the chord instead of the sweep angle, pressing 'Calculate' will bring up a calculator which will work out the sweep angle from the Chord and Scale Radius and transfer the result to the Sweep Angle box. 
+
+1.3 In the Meter insert section, enter the distances of the edges from the pivot. Horizontal symmetry is assumed, so the right-hand distance follows that of the left. This default can be overwritten if the pivot is off centre.  The Pivot cutout radius sets the clearance cut around the pivot, which is extended to the lower edge so that the insert can slide in past the movement.
+
+1.4 'Disable cut lines' (at the top of the Meter insert section) switches off all the dashed cut lines, so the label can be cut to fit a meter plate of any shape, such as a round or irregular window. The insert distances, the Pivot cutout radius and the cut line width are disabled, and 'Fit the scale radius to the insert size' is switched off, so you need to enter the 'Scale radius' yourself. The pivot cross is still printed, because its position is needed to line the label up with the movement. The position grid then places the printed artwork on the sheet, with the margins now being measured from the edge of the artwork instead of the cut lines.
+
+1.5 'Pivot above the scale' is for meters with an inverted scale i.e. with pointer pivots above the scale, so the scale curves like a smile. The whole label is turned through 180 degrees, so the pivot cutout and its slot open towards the top edge. The insert distances are unchanged: Above is the distance up from the pivot to the top edge, and Below is the distance down to the bottom edge.
+
+2. Design the new scale
+
+2.1 Under 'Scale range', enter the Minimum and Maximum readings (the minimum is usually zero). The 'Major step' defines which ticks are numbered, and the 'Minor step' sets the small ticks between them. The major step must be a whole multiple of the minor step. Text (such as the units) can be inserted in Scale label e.g. mA. The Symbols button opens a window of characters that are not on a keyboard. Single-click to copy one to the clipboard, which can then be pasted into the Scale label or a Tick label. Double-click the Scale label box for a multi-line label. A line break is shown as ⏎.
+
+2.2 Choose the Scale style (a single arc, a double arc, ticks only, or numbers only), whether the Tick labels sit inside or outside the scale, and the Font. Greyed symbols in the Symbols window are not available in the selected font. 'Labels follow the scale' turns each tick label to follow the curve. 'Keep lower labels upright' inverts those below the level of the pivot so they read the right way up (only relevant to sweeps wider than 180 degrees). 'Minimum at right-hand end' puts the minimum at the right-hand end and the maximum at the left.
+
+2.3 The Colours section sets a Background and a Foreground colour. The background fills the label and runs a little beyond the cut lines (the bleed, set on the Advanced tab), so that a slightly wandering cut still lands on colour. It also runs a little way into the pivot cutout. The foreground colours the scale, ticks and labels. The cut lines and the pivot cross stay black. If cut lines are disabled, the background fills the whole sheet and the pivot cross takes the foreground colour. Reset puts a colour back to its default.
+
+2.4 The tick labels appear in a row of boxes under the preview, one for each numbered tick. You can overtype any of them with other text, for example E and F on a fuel gauge. Deleting the contents of a box hides that label, leaving just the tick mark. If you change the range or the steps, the labels return to numbers. Double-click a tick label to enter multi-line text.
+
+2.5 The preview window shows exactly what will be output from the program.  It can be zoomed and 'Fit to canvas' displays the page so that it fills the window. That then becomes the new 100% zoom level.
+
+2.6 The Warnings box shows a message if the scale, a tick label or the scale label falls outside the cut lines or into the pivot cutout, if tick labels overlap, if there is a load or save error or if the insert is too big for the paper. It should fail gracefully and allow you to proceed.
+
+2.7 'Fit the scale radius to the insert size' sets the radius to the largest size that fits within the cut lines (the Scale radius box is then locked) allowing a clearance margin.  The size of this margin can be altered in 'Auto-fit margin' in the Advanced options tab.
+
+2.8 The current design can be saved and retrieved at any time by pressing 'Save design' and 'Load design'.  Design files are saved in the 'designs' folder with the extension '.meter'.  They are text files and can therefore be edited, at your own risk. Some examples are saved in the 'examples' sub-folder.
+
+# Output
+
+Designs are output as .pdf files ('Write PDF') or .png files ('Write PNG'), and saved in the 'output' folder. A PNG is the whole sheet at true size, at the resolution set under 'PNG resolution' on the Advanced options tab (300 dpi by default). Write PNG asks you to confirm the resolution when you save. Photo print services often prefer PNG: order or print it at the sheet size you chose. If printed at 100% on a physical printer then the dimensions will be correct, but it is important that the paper size defined in the output file matches that set on the printer. The size can be adjusted from the Paper section on the main tab. Custom sizes are supported, together with orientation. Use the position grid to choose which part of the sheet the label goes on. This lets you reuse one sheet for several labels during testing. Many printers are not able to print to the edge of the page so a default margin has been set; this can be adjusted from the 'Unprintable margins' section of the Advanced tab.
+
+Best quality is likely to be achieved using matte photo paper or thin card.  A solvent-based archival spray varnish will help to extend the life if an inkjet is used, but test it first.
+
+The new label can be cut to size along the cut lines (if used) and stuck to the old scale plate using a spray adhesive.  3M Spraymount adhesive works well as it allows for repositioning before it finally sets. Any excess can be trimmed with a craft knife. If the plate is horizontally symmetrical, stick the new label to the back of the plate, so that the old scale will not show through and so that the meter can be reverted to its original use if needed.
+
+
