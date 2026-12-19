@@ -1,9 +1,11 @@
 # MeterScales: meter scale label designer
-Version 0.8.0
+Version 0.8.1
 
 A desktop program for designing replacement scale labels for analogue meters with pointers. You enter the dimensions of the meter and the range of the scale. The program draws a curved scale with tick marks and numbers, with optional cut lines, at true size, and writes it to a PDF or PNG ready to print.
 
 ![Screenshot](docs/screenshot.png)
+
+A step-by-step [worked example (PDF)](WorkedExample.pdf) shows the program being used to make a new scale for a 50 µA panel meter.
 
 ## Features
 
@@ -53,6 +55,9 @@ Press F1, or the Help button, for a walkthrough of designing a label from an exi
 | `scale_label.py` | The drawing and PDF code |
 | `resources.py` | Paper sizes, symbols and tooltip texts |
 | `help.txt` | Text shown by the Help button |
+| `WorkedExample.pdf` | A worked example of using the program |
+| `NOTES.md` | Design notes for anyone working on the code |
+| `docs/` | The screenshot used in this README |
 | `designs/` | Saved designs, created by the program |
 | `designs/examples/` | Example designs to try using 'Load design' |
 | `output/` | PDF and PNG files written by Write PDF and Write PNG |
