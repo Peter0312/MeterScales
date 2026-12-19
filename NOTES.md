@@ -3,7 +3,7 @@
 # MeterScales: project notes
 
 Version: 0.8.1 (keep in step with VERSION in resources.py)
-Licence: GPL-3.0 (LICENSE.txt). Repository: [not yet on GitHub]
+Licence: GPL-3.0 (LICENSE.txt). Repository: https://github.com/Peter0312/MeterScales
 
 ## What it is, and who it is for
 A Linux desktop program that draws true-size replacement scale labels for
